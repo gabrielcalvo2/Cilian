@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cillian Murphy - Uma Jornada Brilhante</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f5f5f5;
+      --text-color: #222;
+      --accent-color: #2d6a4f;
+      --accent2-color: #40916c;
+      --card-bg: #fff;
+      --font-size: 18px;
+      --gallery-bg: linear-gradient(135deg, #b7e4c7 0%, #74c69d 100%);
+    }
+    [data-theme="dark"] {
+      --bg-color: #181818;
+      --text-color: #f5f5f5;
+      --accent-color: #b7e4c7;
+      --accent2-color: #081c15;
+      --card-bg: #232323;
+      --gallery-bg: linear-gradient(135deg, #232323 0%, #2d6a4f 100%);
+    }
+    html {
+      font-size: var(--font-size);
+    }
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+    header {
+      background: linear-gradient(90deg, var(--accent-color) 60%, var(--accent2-color) 100%);
+      color: #fff;
+      padding: 2rem 1rem 1rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      text-shadow: 1px 2px 8px #0004;
+      z-index: 2;
+      position: relative;
+    }
+    .accessibility-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--accent-color);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px #0002;
+      z-index: 3;
+    }
+    .accessibility-btn:focus {
+      outline: 2px solid #fff;
+    }
+    .accessibility-panel {
+      display: none;
+      position: absolute;
+      top: 4.5rem;
+      right: 1rem;
+      background: var(--card-bg);
+      color: var(--text-color);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px #0002;
+      padding: 1rem;
+      z-index: 9999;
+      min-width: 180px;
+      font-size: 1rem;
+    }
+    .accessibility-panel.active {
+      display: block;
+    }
+    .accessibility-panel button {
+      background: var(--accent-color);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      margin: 0.3rem 0;
+      padding: 0.5rem 1rem;
+      width: 100%;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .accessibility-panel button:focus {
+      outline: 2px solid #222;
+    }
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 6px 32px #0001;
+      padding: 2.5rem 2rem 2rem 2rem;
+      line-height: 1.7;
+      font-size: 1.1rem;
+      transition: background 0.3s, color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .main-decor {
+      position: absolute;
+      bottom: -60px;
+      right: -60px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, #b7e4c7 60%, transparent 100%);
+      opacity: 0.2;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      background: var(--gallery-bg);
+      border-radius: 18px;
+      padding: 1.2rem 0.5rem;
+      box-shadow: 0 2px 16px #0001;
+      position: relative;
+      z-index: 2;
+    }
+    .gallery img {
+      width: 160px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #0002;
+      border: 3px solid #fff;
+      background: #eee;
+      transition: transform 0.2s, border 0.2s;
+      cursor: pointer;
+    }
+    .gallery img:focus, .gallery img:hover {
+      transform: scale(1.08) rotate(-2deg);
+      border: 3px solid var(--accent-color);
+      outline: none;
+      z-index: 3;
+    }
+    .bio-section {
+      background: linear-gradient(90deg, #e9f5ec 60%, #f5f5f5 100%);
+      border-radius: 14px;
+      padding: 1.5rem 1rem;
+      margin-top: 1.5rem;
+      box-shadow: 0 2px 12px #0001;
+      position: relative;
+      z-index: 2;
+    }
+    [data-theme="dark"] .bio-section {
+      background: linear-gradient(90deg, #232323 60%, #181818 100%);
+    }
+    .bio-section p {
+      margin: 1.1rem 0;
+      font-size: 1.13rem;
+    }
+    @media (max-width: 900px) {
+      main {
+        padding: 1rem;
+      }
+      .gallery img {
+        width: 110px;
+        height: 140px;
+      }
+    }
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+      .gallery img {
+        width: 80px;
+        height: 100px;
+      }
+      .gallery {
+        gap: 0.5rem;
+        padding: 0.7rem 0.2rem;
+      }
+      .bio-section {
+        padding: 1rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cillian Murphy</h1>
+    <button class="accessibility-btn" aria-label="Abrir opções de acessibilidade" id="accessBtn" tabindex="0" type="button">
+      Acessibilidade
+    </button>
+    <div class="accessibility-panel" id="accessPanel" aria-label="Painel de acessibilidade">
+      <button type="button" id="increaseFont" aria-label="Aumentar fonte">A+</button>
+      <button type="button" id="decreaseFont" aria-label="Diminuir fonte">A-</button>
+      <button type="button" id="toggleTheme" aria-label="Alternar modo escuro/claro">🌗 Modo Escuro/Claro</button>
+    </div>
+  </header>
+  <main>
+    <div class="main-decor"></div>
+    <div class="gallery" aria-label="Galeria de fotos de Cillian Murphy">
+      <img src="1.jpg" alt="Cillian Murphy foto 1" tabindex="0">
+      <img src="2.jpg" alt="Cillian Murphy foto 2" tabindex="0">
+      <img src="3.jpg" alt="Cillian Murphy foto 3" tabindex="0">
+      <img src="4.jpg" alt="Cillian Murphy foto 4" tabindex="0">
+    </div>
+    <section class="bio-section">
+      <p>
+        <strong>Cillian Murphy</strong> nasceu em 25 de maio de 1976, em Cork, na Irlanda. Desde cedo, teve interesse pela música e chegou a tocar em uma banda de rock, mas foi no teatro que descobriu sua verdadeira paixão. Ao longo dos anos 1990, ele começou a se destacar em peças locais e, aos poucos, foi migrando para o cinema. Sua carreira foi construída de forma gradual, com papéis em filmes independentes, até chegar ao reconhecimento mundial.
+      </p>
+      <p>
+        Um ponto marcante na sua trajetória foi a parceria com o diretor Christopher Nolan, em obras como <strong>Batman Begins</strong> (2005), onde interpretou o vilão Espantalho, e mais tarde em <strong>A Origem</strong> (2010) e <strong>Dunkirk</strong> (2017). Essa parceria abriria caminho para o maior desafio de sua vida artística: viver Oppenheimer.
+      </p>
+      <p>
+        O grande salto na televisão veio em 2013, quando assumiu o papel de <strong>Thomas Shelby</strong> em <em>Peaky Blinders</em>. Essa personagem se tornou um ícone cultural e mostrou a versatilidade do ator. Durante quase dez anos, Murphy deu vida ao líder dos Shelby, conquistando fãs no mundo todo e marcando seu nome na história da TV.
+      </p>
+      <p>
+        Já no cinema, seu papel mais grandioso chegou em 2023, com <strong>Oppenheimer</strong>. Nele, interpretou o físico J. Robert Oppenheimer, criador da bomba atômica. Sua entrega e intensidade no papel renderam elogios da crítica e o Oscar de Melhor Ator em 2024, consagrando sua carreira em definitivo.
+      </p>
+    </section>
+  </main>
+  <script>
+    // Acessibilidade: painel
+    const accessBtn = document.getElementById('accessBtn');
+    const accessPanel = document.getElementById('accessPanel');
+    accessBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      accessPanel.classList.toggle('active');
+      if (accessPanel.classList.contains('active')) {
+        accessPanel.querySelector('button').focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!accessPanel.contains(e.target) && e.target !== accessBtn) {
+        accessPanel.classList.remove('active');
+      }
+    });
+    accessPanel.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    // Acessibilidade: fonte
+    let fontSize = 18;
+    document.getElementById('increaseFont').addEventListener('click', () => {
+      fontSize = Math.min(28, fontSize + 2);
+      document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+    });
+    document.getElementById('decreaseFont').addEventListener('click', () => {
+      fontSize = Math.max(14, fontSize - 2);
+      document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+    });
+
+    // Acessibilidade: tema escuro/claro
+    document.getElementById('toggleTheme').addEventListener('click', () => {
+      const html = document.documentElement;
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+      }
+    });
+  </script>
+</body>
+</html>
